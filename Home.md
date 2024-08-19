@@ -1,207 +1,345 @@
-.NET Training Guide
-Welcome to the .NET training guide. This resource is designed to help you understand the fundamentals of .NET development, including C# basics, object-oriented programming (OOP), exception handling, collections, multithreading, and ASP.NET Core.
+Here's the content for each topic, formatted for GitHub Wiki:
 
-1. Introduction & Environment Setup
-Overview
-.NET is a versatile and powerful framework for building a wide range of applications, from web and mobile apps to games and IoT solutions. In this section, you'll learn how to set up your development environment and get started with .NET.
+---
 
-Topics Covered
-What is .NET?
-.NET Framework vs .NET Core vs .NET 5+
-Installing Visual Studio
-Setting up your first .NET project
-Introduction to Visual Studio Code (Optional)
-Step-by-Step Instructions
-Download and Install Visual Studio: Visit the [Visual Studio Download Page](https://visualstudio.microsoft.com/downloads/) and choose the appropriate version.
-Install .NET SDK: Ensure you have the latest .NET SDK installed. You can verify this by running dotnet --version in your command prompt.
-Create Your First Project:
-Open Visual Studio.
-Select "Create a new project".
-Choose "Console App (.NET Core)".
-Name your project and select a location.
-Click "Create".
-Resources
-[Official .NET Documentation](https://docs.microsoft.com/en-us/dotnet/)
-[Visual Studio Code](https://code.visualstudio.com/)
-2. C#.NET Basics
-Overview
-C# (C-Sharp) is a modern, object-oriented programming language developed by Microsoft. This section covers the fundamental concepts of C# that every developer should know.
+### 1. Introduction & Environment Setup
 
-Topics Covered
-Variables and Data Types
-Operators
-Control Structures (if, switch, loops)
-Methods and Functions
-Classes and Objects
-Example Code
-csharp
-Copy code
-using System;
+**Overview**  
+.NET is a free, cross-platform, open-source developer platform for building many different types of applications. With .NET, you can use multiple languages, editors, and libraries to build web, mobile, desktop, gaming, and IoT applications.
 
-namespace HelloWorld
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello, World!");
-        }
-    }
-}
-Resources
-[C# Programming Guide](https://docs.microsoft.com/en-us/dotnet/csharp/)
-[Learn C#](https://learn.microsoft.com/en-us/dotnet/csharp/tutorials/)
-3. OOPs in C#
-Overview
-Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects". This section delves into the principles of OOP in C#.
+**Key Components**  
+- **.NET SDK**: Contains everything you need to build and run .NET applications.
+- **.NET Runtime**: Includes the libraries and components needed to run applications built with .NET.
+- **Visual Studio**: An integrated development environment (IDE) from Microsoft, primarily used for .NET development.
 
-Topics Covered
-Classes and Objects
-Inheritance
-Polymorphism
-Abstraction
-Encapsulation
-Example Code
-csharp
-Copy code
-class Animal
-{
-    public string Name { get; set; }
-    
-    public void Speak()
-    {
-        Console.WriteLine($"{Name} makes a noise.");
-    }
-}
+**Environment Setup**  
+1. **Install .NET SDK**  
+   Download and install the latest .NET SDK from the [official .NET website](https://dotnet.microsoft.com/download).
 
-class Dog : Animal
-{
-    public void Bark()
-    {
-        Console.WriteLine($"{Name} barks.");
-    }
-}
-Resources
-[OOP Concepts in C#](https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop)
-4. Exception Handling
-Overview
-Exception handling is a mechanism to handle runtime errors. This section explains how to manage errors effectively in C#.
+2. **Install Visual Studio**  
+   Download and install [Visual Studio](https://visualstudio.microsoft.com/). Ensure you select the ".NET desktop development" workload during installation.
 
-Topics Covered
-What is an Exception?
-try, catch, finally blocks
-Throwing Exceptions
-Custom Exceptions
-Example Code
-csharp
-Copy code
-try
-{
-    int result = 10 / 0;
-}
-catch (DivideByZeroException ex)
-{
-    Console.WriteLine($"Error: {ex.Message}");
-}
-finally
-{
-    Console.WriteLine("This will always execute.");
-}
-Resources
-[Exception Handling in C#](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/exceptions/)
-5. Collections Interfaces
-Overview
-Collections are used to store, manage, and manipulate groups of objects. This section covers the different types of collections available in C#.
+3. **Verify Installation**  
+   Open a command prompt and run the following command to verify that .NET SDK is installed correctly:
+   ```bash
+   dotnet --version
+   ```
 
-Topics Covered
-List, Dictionary, Queue, Stack
-ICollection, IEnumerable, IList Interfaces
-LINQ with Collections
-Example Code
-csharp
-Copy code
-List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
-foreach (int number in numbers)
-{
-    Console.WriteLine(number);
-}
-Resources
-[C# Collections](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/collections/)
-6. Multithreading
-Overview
-Multithreading is the ability to execute multiple threads concurrently. This section introduces the concepts and practices of multithreading in C#.
+4. **Create Your First Project**  
+   Run the following commands to create and run a new console application:
+   ```bash
+   dotnet new console -n HelloWorld
+   cd HelloWorld
+   dotnet run
+   ```
 
-Topics Covered
-Threads and Threading
-Task Parallel Library (TPL)
-async and await
-Synchronization
-Example Code
-csharp
-Copy code
-using System;
-using System.Threading;
+---
 
-class Program
-{
-    static void Main()
-    {
-        Thread thread = new Thread(new ThreadStart(PrintNumbers));
-        thread.Start();
-        thread.Join();
-    }
+### 2. C#.NET Basics
 
-    static void PrintNumbers()
-    {
-        for (int i = 0; i < 5; i++)
-        {
-            Console.WriteLine(i);
-            Thread.Sleep(1000);
-        }
-    }
-}
-Resources
-[Multithreading in C#](https://docs.microsoft.com/en-us/dotnet/standard/threading/)
-7. ASP.NET Core
-Overview
-ASP.NET Core is a cross-platform framework for building modern web applications. This section covers the basics of building web applications with ASP.NET Core.
+**Overview**  
+C# is a modern, object-oriented programming language developed by Microsoft as part of the .NET initiative. It is designed for building a wide range of applications that run on the .NET Framework.
 
-Topics Covered
-Introduction to ASP.NET Core
-MVC Architecture
-Dependency Injection
-Routing
-Middleware
-Entity Framework Core
-Example Code
-csharp
-Copy code
-public class Startup
-{
-    public void ConfigureServices(IServiceCollection services)
-    {
-        services.AddControllersWithViews();
-    }
+**Basic Syntax**  
+- **Variables**  
+  ```csharp
+  int number = 10;
+  string message = "Hello, World!";
+  ```
 
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-    {
-        if (env.IsDevelopment())
-        {
-            app.UseDeveloperExceptionPage();
-        }
-        else
-        {
-            app.UseExceptionHandler("/Home/Error");
-        }
+- **Data Types**  
+  Common data types include `int`, `float`, `double`, `bool`, `char`, and `string`.
 
-        app.UseRouting();
-        app.UseEndpoints(endpoints =>
-        {
-            endpoints.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
-        });
-    }
-}
-Resources
-[ASP.NET Core Documentation](https://docs.microsoft.com/en-us/aspnet/core/)
+- **Control Structures**  
+  ```csharp
+  if (number > 0)
+  {
+      Console.WriteLine("Positive number");
+  }
+  else
+  {
+      Console.WriteLine("Negative number");
+  }
+  ```
+
+- **Loops**  
+  ```csharp
+  for (int i = 0; i < 5; i++)
+  {
+      Console.WriteLine(i);
+  }
+  ```
+
+**Basic Operations**  
+- **Arithmetic Operations**: `+`, `-`, `*`, `/`, `%`
+- **Comparison Operations**: `==`, `!=`, `<`, `>`, `<=`, `>=`
+- **Logical Operations**: `&&`, `||`, `!`
+
+---
+
+### 3. OOPs in C#
+
+**Overview**  
+Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects" which contain data and methods. C# supports all the major principles of OOP.
+
+**Key Concepts**  
+- **Class**: A blueprint for creating objects (instances).
+  ```csharp
+  public class Car
+  {
+      public string Model;
+      public int Year;
+      
+      public void Drive()
+      {
+          Console.WriteLine("Driving the car");
+      }
+  }
+  ```
+
+- **Object**: An instance of a class.
+  ```csharp
+  Car myCar = new Car();
+  myCar.Model = "Toyota";
+  myCar.Drive();
+  ```
+
+- **Inheritance**: Allows a class to inherit fields and methods from another class.
+  ```csharp
+  public class SportsCar : Car
+  {
+      public int TopSpeed;
+  }
+  ```
+
+- **Polymorphism**: Allows methods to do different things based on the object it is acting upon.
+  ```csharp
+  public class Shape
+  {
+      public virtual void Draw()
+      {
+          Console.WriteLine("Drawing a shape");
+      }
+  }
+
+  public class Circle : Shape
+  {
+      public override void Draw()
+      {
+          Console.WriteLine("Drawing a circle");
+      }
+  }
+  ```
+
+- **Encapsulation**: Restricting access to certain components of an object.
+  ```csharp
+  public class BankAccount
+  {
+      private decimal balance;
+
+      public void Deposit(decimal amount)
+      {
+          balance += amount;
+      }
+
+      public decimal GetBalance()
+      {
+          return balance;
+      }
+  }
+  ```
+
+- **Abstraction**: Hiding complex implementation details and showing only the essential features.
+  ```csharp
+  public abstract class Animal
+  {
+      public abstract void MakeSound();
+  }
+
+  public class Dog : Animal
+  {
+      public override void MakeSound()
+      {
+          Console.WriteLine("Bark");
+      }
+  }
+  ```
+
+---
+
+### 4. Exception Handling
+
+**Overview**  
+Exception handling in C# is done using `try`, `catch`, `finally`, and `throw` statements. It provides a way to handle runtime errors in a controlled fashion.
+
+**Basic Syntax**  
+- **try-catch**  
+  ```csharp
+  try
+  {
+      int[] numbers = { 1, 2, 3 };
+      Console.WriteLine(numbers[5]);
+  }
+  catch (IndexOutOfRangeException ex)
+  {
+      Console.WriteLine($"Error: {ex.Message}");
+  }
+  ```
+
+- **finally**  
+  ```csharp
+  try
+  {
+      // Code that may throw an exception
+  }
+  catch (Exception ex)
+  {
+      // Handle the exception
+  }
+  finally
+  {
+      // Code that will always execute
+  }
+  ```
+
+- **throw**  
+  ```csharp
+  public void CheckAge(int age)
+  {
+      if (age < 18)
+      {
+          throw new ArgumentException("Age must be 18 or older");
+      }
+  }
+  ```
+
+---
+
+### 5. Collections Interfaces
+
+**Overview**  
+Collections in C# are used to store, manage, and manipulate groups of objects. The most common collections are part of the `System.Collections.Generic` namespace.
+
+**Key Interfaces**  
+- **IEnumerable**: The base interface for all non-generic collections.
+- **ICollection**: Defines methods to manipulate collections, including `Add`, `Remove`, `Clear`, and `Contains`.
+- **IList**: Represents a collection of objects that can be individually accessed by index.
+- **IDictionary**: Represents a collection of key/value pairs.
+
+**Common Collections**  
+- **List<T>**  
+  ```csharp
+  List<int> numbers = new List<int> { 1, 2, 3, 4 };
+  numbers.Add(5);
+  numbers.Remove(3);
+  ```
+
+- **Dictionary<TKey, TValue>**  
+  ```csharp
+  Dictionary<string, int> ages = new Dictionary<string, int>();
+  ages.Add("Alice", 30);
+  ages["Bob"] = 25;
+  ```
+
+- **Queue<T>**  
+  ```csharp
+  Queue<string> queue = new Queue<string>();
+  queue.Enqueue("First");
+  queue.Enqueue("Second");
+  string next = queue.Dequeue();
+  ```
+
+- **Stack<T>**  
+  ```csharp
+  Stack<int> stack = new Stack<int>();
+  stack.Push(1);
+  stack.Push(2);
+  int top = stack.Pop();
+  ```
+
+---
+
+### 6. Multithreading
+
+**Overview**  
+Multithreading in C# allows concurrent execution of two or more threads, enabling efficient use of CPU and better performance in some scenarios.
+
+**Basic Syntax**  
+- **Creating a Thread**  
+  ```csharp
+  Thread thread = new Thread(new ThreadStart(MyMethod));
+  thread.Start();
+  ```
+
+- **Parameterizing a Thread**  
+  ```csharp
+  Thread thread = new Thread(() => MyMethod("parameter"));
+  thread.Start();
+  ```
+
+- **Thread Joining**  
+  ```csharp
+  thread.Join();  // Wait for the thread to finish
+  ```
+
+**Thread Synchronization**  
+- **Locking**  
+  ```csharp
+  private static readonly object _lock = new object();
+
+  void ThreadSafeMethod()
+  {
+      lock (_lock)
+      {
+          // Critical section
+      }
+  }
+  ```
+
+- **Monitor**  
+  ```csharp
+  Monitor.Enter(_lock);
+  try
+  {
+      // Critical section
+  }
+  finally
+  {
+      Monitor.Exit(_lock);
+  }
+  ```
+
+---
+
+### 7. ASP.NET Core
+
+**Overview**  
+ASP.NET Core is a cross-platform, high-performance framework for building modern, cloud-based, and internet-connected applications, such as web apps, IoT apps, and mobile backends.
+
+**Key Features**  
+- **Cross-Platform**: Run on Windows, macOS, and Linux.
+- **Modular Framework**: Lightweight and modular architecture.
+- **Integrated DI**: Built-in dependency injection.
+- **Unified Framework**: Combine MVC and Web API into a single framework.
+
+**Setting Up an ASP.NET Core Project**  
+1. **Create a New Project**  
+   ```bash
+   dotnet new webapp -n MyWebApp
+   cd MyWebApp
+   ```
+
+2. **Run the Project**  
+   ```bash
+   dotnet run
+   ```
+
+3. **Project Structure**  
+   - **`Program.cs`**: Contains the main entry point of the application.
+   - **`Startup.cs`**: Configures services and middleware.
+   - **`appsettings.json`**: Configuration settings.
+
+**Building a Simple Controller**  
+- **Add a Controller**  
+  ```csharp
+  public class HomeController :
