@@ -1,9 +1,9 @@
 .NET training concepts
-1. Introduction & Environment Setup
-Overview of .NET Framework:
-History and evolution of .NET
-Components of .NET Framework (CLR, BCL, FCL)
-.NET Core vs .NET Framework vs .NET 5/6/7
+1. # Introduction & Environment Setup
+* Overview of .NET Framework:
+* History and evolution of .NET
+* Components of .NET Framework (CLR, BCL, FCL)
+* .NET Core vs .NET Framework vs .NET 5/6/7
 Installation & Setup:
 Installing Visual Studio or Visual Studio Code
 Setting up .NET SDK
